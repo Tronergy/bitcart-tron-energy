@@ -1,0 +1,16 @@
+{
+    "$schema": "https://bitcart.ai/schemas/plugin/1.2.0/plugin.schema.json",
+    "name": "TRON energy rental",
+    "author": "Tronergy",
+    "license": "MIT",
+    "website": "https://tronergy.io",
+    "source_url": "https://github.com/Tronergy/bitcart-tron-energy",
+    "docs_url": "https://github.com/Tronergy/bitcart-tron-energy#readme",
+    "version": "0.1.0",
+    "description": "Rents TRON energy before a USDT (TRC-20) payout, so that it burns less TRX",
+    "constraints": { "bitcart": ">=0.11.2.0,<0.12.0.0" },
+    "installs": [
+        { "type": "admin", "path": "src/admin/tron_energy" },
+        { "type": "backend", "path": "src/backend/tron_energy" }
+    ]
+}

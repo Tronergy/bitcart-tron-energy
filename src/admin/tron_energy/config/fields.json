@@ -1,0 +1,27 @@
+{
+  "enabled": {
+    "title": "Rent energy for USDT payouts",
+    "description": "Works only with an API key. If renting fails, the payout burns TRX as before.",
+    "type": "checkbox"
+  },
+  "all_users": {
+    "title": "Pay for the payouts of all users of this server",
+    "description": "Off: only payouts of server admins rent energy. On: any registered user can spend your Tronergy balance.",
+    "type": "checkbox"
+  },
+  "api_key": {
+    "title": "Tronergy API key",
+    "description": "Create it at dash.tronergy.io. Orders are paid from the balance of that account.",
+    "type": "string"
+  },
+  "api_url": {
+    "title": "Rental API address",
+    "description": "https only",
+    "type": "string"
+  },
+  "timeout_seconds": {
+    "title": "Longest wait for one payout, in seconds",
+    "description": "From 10 to 60",
+    "type": "number"
+  }
+}

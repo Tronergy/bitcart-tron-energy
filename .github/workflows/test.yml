@@ -1,0 +1,44 @@
+name: Test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports: ["5432:5432"]
+        options: --health-cmd pg_isready --health-interval 5s --health-retries 10
+      redis:
+        image: redis:7-alpine
+        ports: ["6379:6379"]
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v5
+        with:
+          repository: bitcart/bitcart
+          ref: 0.11.2.0
+          path: bitcart
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v7
+      - name: Install Bitcart
+        working-directory: bitcart
+        run: uv sync --frozen --no-default-groups --group web --group otel --group test --group lint
+      - name: Lint
+        working-directory: bitcart
+        run: |
+          .venv/bin/ruff check --config pyproject.toml ../src
+          .venv/bin/ruff format --check --config pyproject.toml ../src ../tests
+      - name: Test
+        run: tests/run.sh bitcart -q
