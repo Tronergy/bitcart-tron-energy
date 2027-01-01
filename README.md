@@ -1,6 +1,6 @@
 # Bitcart: rent TRON energy instead of burning TRX
 
-[Русский](README.ru.md)
+[Русский](https://github.com/Tronergy/bitcart-tron-energy/blob/main/README.ru.md)
 
 A free plugin for the self-hosted payment processor [Bitcart](https://github.com/bitcart/bitcart). It makes USDT (TRC-20) payouts and refunds cheaper: Bitcart rents energy for one hour right before the transfer, and nothing has to be staked.
 
@@ -15,12 +15,20 @@ Receiving USDT costs you nothing on TRON, so the plugin only helps if you send p
 
 This is an independent plugin by [Tronergy](https://tronergy.io), the service that rents out the energy. It isn't made or reviewed by the Bitcart team.
 
+## Preview before installing
+
+For a USDT payout or refund on TRON mainnet, your shop is the sender. [Run the offline example](https://docs.tronergy.io/docs/guides/usdt-fee-preview#replit) with Node.js 22 or later. In the extracted starter folder, run `node transfer-preview.mjs` with no arguments. Compare **1-hour energy rental** for recipients with and without USDT. Your shop still covers bandwidth.
+
+The example uses fictional data. It needs no wallet or API key, runs separately from Bitcart and places no order.
+
 ## Install
 
-You need Bitcart 0.11.2 with a TRX wallet that has the USDT contract, and an API key from [dash.tronergy.io](https://dash.tronergy.io) with some TRX on its balance. That balance pays for the orders and can't be withdrawn, so start with a small amount.
+Version 0.1.0 was tested with Bitcart **0.11.2.0**. The manifest allows `>=0.11.2.0,<0.12.0.0`. Other versions in that range are untested.
+
+You need a TRX wallet that has the USDT contract, and an API key from [dash.tronergy.io](https://dash.tronergy.io) with some TRX on its balance. That balance pays for the orders and can't be withdrawn, so start with a small amount.
 
 1. Download `tron-energy.bitcart` from [releases](https://github.com/Tronergy/bitcart-tron-energy/releases). To build it yourself: `zip -r tron-energy.bitcart manifest.json LICENSE README.md src`.
-2. Install the file on the plugins page of the Bitcart admin panel and restart Bitcart.
+2. In the Bitcart admin panel, open **Plugins**, then **Installed Plugins**. Under **Upload plugin**, select the file and start installation. When prompted, choose **Reload Plugins**.
 3. On the server policies page, under "Plugin: tron_energy", enter the API key and turn renting on.
 
 The plugin does nothing until both are set. It doesn't change the database schema.
@@ -59,10 +67,10 @@ Tronergy never sees your private keys or seed. It gets the wallet's address and 
 
 ## What is tested
 
-The [tests](tests/test_tron_energy.py) run in the code of Bitcart 0.11.2.0 with a real database and Redis. A local rental service refuses, hangs, fails or cuts the answer off at each step, and every payout must still be sent exactly once. Energy and fees were compared with Bitcart's own TRX daemon on mainnet, read-only. The packaged plugin was installed through Bitcart's API on a test instance, and its settings were opened and saved in the admin panel.
+The [tests](https://github.com/Tronergy/bitcart-tron-energy/blob/main/tests/test_tron_energy.py) run in the code of Bitcart 0.11.2.0 with a real database and Redis. A local rental service refuses, hangs, fails or cuts the answer off at each step, and every payout must still be sent exactly once. Energy and fees were compared with Bitcart's own TRX daemon on mainnet, read-only. The packaged plugin was installed through Bitcart's API on a test instance, and its settings were opened and saved in the admin panel.
 
 No paid mainnet order has been made through this plugin yet. Try it with one small payout first and look for `tron_energy` in the log.
 
-To run the tests: `tests/run.sh PATH_TO_BITCART`.
+Run `tests/run.sh PATH_TO_BITCART` from the source repository.
 
 Questions and errors: [issues](https://github.com/Tronergy/bitcart-tron-energy/issues). MIT licence.
